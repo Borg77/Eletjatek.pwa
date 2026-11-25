@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172b4d">
+  <meta name="description" content="Életjáték – meditáció, mozgás és egészség motivációs alkalmazás">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Életjáték</title>
+  <style>
+    :root{color-scheme:light;--navy:#172b4d;--blue:#315b91;--mint:#dff4e9;--green:#19734b;--paper:#f4f6f9;--card:#fff;--ink:#182230;--muted:#687587;--line:#e4e9ef;--red:#b83d45;--gold:#e5ad3d}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+    header{background:var(--navy);color:#fff;padding:24px 18px 28px;border-radius:0 0 24px 24px}.head{max-width:620px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:26px}.brand h1{font-size:21px;letter-spacing:1.5px;margin:0}.brand small{color:#c8d6e8}.pill{font-size:12px;border:1px solid #58708f;border-radius:20px;padding:6px 10px;color:#e5edf7}
+    main{max-width:620px;margin:-12px auto 0;padding:0 14px}.wallet{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 24px #10233b12}.wallet-top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted)}.balance{font-size:42px;line-height:1.2;font-weight:800;color:var(--green);margin:8px 0 2px;font-variant-numeric:tabular-nums}.balance span{font-size:17px;color:var(--muted)}.sub{font-size:13px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{background:#f4f7fa;border-radius:13px;padding:12px}.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--muted)}
+    section{margin-top:22px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 2px 11px}.section-title h2{font-size:17px;margin:0}.filters{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.filter{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 13px;font-size:13px;color:var(--muted);white-space:nowrap}.filter.active{background:var(--navy);border-color:var(--navy);color:white}
+    .activity-list{display:grid;gap:9px;margin-top:10px}.activity{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;align-items:center;gap:11px}.activity-icon{width:42px;height:42px;border-radius:13px;background:#eef3f8;display:grid;place-items:center;font-size:22px;flex:none}.activity-info{min-width:0;flex:1}.activity-info b{display:block;font-size:14px}.activity-info small{color:var(--muted);font-size:12px}.points{color:var(--green);font-weight:750;font-size:13px;white-space:nowrap}.done{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:9px 11px;font-weight:650;font-size:12px;white-space:nowrap}.done:active{transform:scale(.97)}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.levelbar{height:9px;background:#edf0f4;border-radius:10px;overflow:hidden;margin:10px 0 6px}.levelbar div{height:100%;background:var(--gold);width:0;transition:width .2s}.muted{color:var(--muted);font-size:12px}.log{display:grid;gap:0}.logrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.logrow:last-child{border-bottom:0}.plus{color:var(--green);font-weight:700;white-space:nowrap}.minus{color:var(--red);font-weight:700;white-space:nowrap}
+    button{cursor:pointer;font:inherit}.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:12px;color:var(--ink)}.tools{display:flex;flex-wrap:wrap;gap:8px}.notice{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 2px 0}.footer{font-size:11px;text-align:center;color:#8792a1;margin:24px 0 8px}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}
+    @media(min-width:560px){header{padding-top:28px}.balance{font-size:48px}}
+  </style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><div class="logo">🌱</div><div><h1>ÉLETJÁTÉK</h1><small>Meditáció · Mozgás · Egészség</small></div></div><div class="pill">1.0</div></div></header>
+<main>
+  <div class="wallet">
+    <div class="wallet-top"><div class="eyebrow">PONTTÁRCA</div><div class="muted" id="status">Adatok mentve ezen a telefonon</div></div>
+    <div class="balance" id="balance">0 <span>XP</span></div>
+    <div class="sub" id="lastActivity">Még nincs rögzített aktivitás</div>
+    <div class="stats"><div class="stat"><b id="activityCount">0</b><span>teljesített alkalom</span></div><div class="stat"><b id="levelName">Felfedező</b><span id="levelLabel">1. szint</span></div></div>
+  </div>
+
+  <section>
+    <div class="section-title"><h2>Tevékenységek</h2><span class="muted">Válaszd ki, amit elvégeztél</span></div>
+    <div class="filters" id="filters"><button class="filter active" data-filter="Mind">Mind</button><button class="filter" data-filter="Meditáció">Meditáció</button><button class="filter" data-filter="Mozgás">Mozgás</button><button class="filter" data-filter="Egészség">Egészség</button></div>
+    <div class="activity-list" id="activities"></div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2>Fejlődés</h2><span class="muted" id="nextLevel">Következő szint: 80 XP</span></div>
+    <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px"><b id="levelProgressTitle">1. szint – Felfedező</b><span class="muted" id="levelProgressText">0 / 80 XP</span></div><div class="levelbar"><div id="levelBar"></div></div><div class="muted">A szinted a megszerzett összesített XP alapján fejlődik. A tárca eróziója nem csökkenti a szintedet.</div></div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2>Tevékenységnapló</h2><span class="muted" id="logCount">0 bejegyzés</span></div>
+    <div class="panel"><div class="log" id="log"><div class="empty">Még nincs bejegyzés. Kezdd el az első tevékenységgel!</div></div></div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2>Adatok és biztonsági mentés</h2></div>
+    <div class="panel"><div class="tools"><button class="secondary" id="exportBtn">Adatok mentése fájlba</button><button class="secondary" id="importBtn">Mentés visszaállítása</button><button class="secondary" id="resetBtn">Minden adat törlése</button><input class="hidden" type="file" id="importFile" accept="application/json"></div><p class="notice">Az adatok ezen a telefonon, az alkalmazás saját tárhelyén maradnak. A mentés fájlba gombbal készíthetsz másolatot, amit később vissza is tölthetsz.</p></div>
+  </section>
+  <p class="footer">Életjáték · A saját fejlődésed a saját tempódban</p>
+</main>
+<script>
+(() => {
+  const KEY='eletjatek-v1';
+  const WEEK=7*24*60*60*1000;
+  const activities=[
+    {name:'Mindfulness meditáció',category:'Meditáció',points:20,icon:'🧘'},
+    {name:'Silva-agykontroll',category:'Meditáció',points:20,icon:'🧠'},
+    {name:'Qigong',category:'Meditáció',points:20,icon:'☯️'},
+    {name:'Tempós séta',category:'Mozgás',points:25,icon:'🚶'},
+    {name:'Sport / edzés',category:'Mozgás',points:30,icon:'💪'},
+    {name:'Túra',category:'Mozgás',points:60,icon:'🥾'},
+    {name:'Lefekvésre',category:'Egészség',points:20,icon:'🌙'},
+    {name:'Regenerálódás / nyújtás',category:'Egészség',points:15,icon:'🌿'}
+  ];
+  const levels=[{min:0,name:'Felfedező'},{min:80,name:'Tanuló'},{min:180,name:'Gyakorló'},{min:300,name:'Haladó'},{min:500,name:'Mester'}];
+  const $=id=>document.getElementById(id);
+  const fresh=()=>({balance:0,totalEarned:0,lastActivityAt:null,erosionWeeksApplied:0,log:[]});
+  let state;
+  try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{state=fresh()}
+  function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+  function fmtDate(ts){return new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(ts))}
+  function applyErosion(){
+    if(!state.lastActivityAt)return;
+    const elapsed=Math.max(0,Date.now()-state.lastActivityAt);
+    const fullWeeks=Math.floor(elapsed/WEEK);
+    const due=fullWeeks-(state.erosionWeeksApplied||0);
+    if(due<=0)return;
+    const before=state.balance;
+    state.balance=Math.max(0,state.balance*Math.pow(.98,due));
+    state.erosionWeeksApplied=fullWeeks;
+    const lost=before-state.balance;
+    state.log.unshift({name:`Inaktivitás – ${due} hét, 2% / hét`,points:-lost,at:Date.now(),type:'erosion'});
+    save();
+  }
+  function addActivity(a){
+    applyErosion();
+    state.balance+=a.points;
+    state.totalEarned+=a.points;
+    state.lastActivityAt=Date.now();
+    state.erosionWeeksApplied=0;
+    state.log.unshift({name:a.name,points:a.points,at:Date.now(),type:'activity'});
+    save();render();
+  }
+  function currentLevel(){let current=levels[0],next=null;for(let i=0;i<levels.length;i++){if(state.totalEarned>=levels[i].min)current=levels[i];else{next=levels[i];break}}return {current,next}}
+  function render(){
+    $('balance').innerHTML=`${state.balance.toFixed(1)} <span>XP</span>`;
+    $('activityCount').textContent=state.log.filter(x=>x.type==='activity').length;
+    $('lastActivity').textContent=state.lastActivityAt?`Utolsó aktivitás: ${fmtDate(state.lastActivityAt)}`:'Még nincs rögzített aktivitás';
+    const {current,next}=currentLevel();$('levelName').textContent=current.name;$('levelLabel').textContent=`${levels.indexOf(current)+1}. szint`;
+    $('levelProgressTitle').textContent=`${levels.indexOf(current)+1}. szint – ${current.name}`;
+    if(next){const progress=state.totalEarned-current.min,span=next.min-current.min;$('levelProgressText').textContent=`${state.totalEarned} / ${next.min} XP`;$('levelBar').style.width=`${Math.min(100,progress/span*100)}%`;$('nextLevel').textContent=`Következő: ${next.min} XP`}else{$('levelProgressText').textContent=`${state.totalEarned} XP`;$('levelBar').style.width='100%';$('nextLevel').textContent='Legmagasabb szint'}
+    $('logCount').textContent=`${state.log.length} bejegyzés`;
+    $('log').innerHTML=state.log.length?state.log.slice(0,60).map(x=>`<div class="logrow"><div><div>${escapeHtml(x.name)}</div><div class="muted">${fmtDate(x.at)}</div></div><div class="${x.points<0?'minus':'plus'}">${x.points>0?'+':''}${x.points.toFixed(1)} XP</div></div>`).join(''):'<div class="empty">Még nincs bejegyzés. Kezdd el az első tevékenységgel!</div>';
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  let filter='Mind';
+  function renderActivities(){const list=activities.filter(a=>filter==='Mind'||a.category===filter);$('activities').innerHTML=list.map((a,i)=>`<div class="activity"><div class="activity-icon">${a.icon}</div><div class="activity-info"><b>${a.name}</b><small>${a.category}</small></div><div class="points">+${a.points} XP</div><button class="done" data-name="${encodeURIComponent(a.name)}">Kész</button></div>`).join('');$('activities').querySelectorAll('button[data-name]').forEach(btn=>btn.addEventListener('click',()=>{const a=activities.find(x=>x.name===decodeURIComponent(btn.dataset.name));if(a)addActivity(a)}))}
+  $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderActivities()});
+  $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='eletjatek-mentes.json';a.click();URL.revokeObjectURL(url)});
+  $('importBtn').addEventListener('click',()=>$('importFile').click());
+  $('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(typeof data.balance!=='number'||!Array.isArray(data.log))throw new Error('Hibás mentés');state={...fresh(),...data};save();applyErosion();render();alert('A mentés visszaállítása sikerült.')}catch(err){alert('A fájl nem olvasható vagy nem Életjáték-mentés.')}e.target.value=''});
+  $('resetBtn').addEventListener('click',()=>{if(confirm('Biztosan törlöd az összes Életjáték-adatot? Előtte érdemes mentést készíteni.')){state=fresh();save();render()}});
+  applyErosion();render();renderActivities();
+  if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+})();
+</script>
+</body>
+</html>
