@@ -10,25 +10,121 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Életjáték</title>
   <style>
-    :root{color-scheme:light;--navy:#172b4d;--blue:#315b91;--mint:#dff4e9;--green:#19734b;--paper:#f4f6f9;--card:#fff;--ink:#182230;--muted:#687587;--line:#e4e9ef;--red:#b83d45;--gold:#e5ad3d}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
-    header{background:var(--navy);color:#fff;padding:24px 18px 28px;border-radius:0 0 24px 24px}.head{max-width:620px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:26px}.brand h1{font-size:21px;letter-spacing:1.5px;margin:0}.brand small{color:#c8d6e8}.pill{font-size:12px;border:1px solid #58708f;border-radius:20px;padding:6px 10px;color:#e5edf7}
-    main{max-width:620px;margin:-12px auto 0;padding:0 14px}.wallet{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 24px #10233b12}.wallet-top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted)}.balance{font-size:42px;line-height:1.2;font-weight:800;color:var(--green);margin:8px 0 2px;font-variant-numeric:tabular-nums}.balance span{font-size:17px;color:var(--muted)}.sub{font-size:13px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{background:#f4f7fa;border-radius:13px;padding:12px}.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--muted)}
-    section{margin-top:22px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 2px 11px}.section-title h2{font-size:17px;margin:0}.filters{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.filter{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 13px;font-size:13px;color:var(--muted);white-space:nowrap}.filter.active{background:var(--navy);border-color:var(--navy);color:white}
-    .activity-list{display:grid;gap:9px;margin-top:10px}.activity{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;align-items:center;gap:11px}.activity-icon{width:42px;height:42px;border-radius:13px;background:#eef3f8;display:grid;place-items:center;font-size:22px;flex:none}.activity-info{min-width:0;flex:1}.activity-info b{display:block;font-size:14px}.activity-info small{color:var(--muted);font-size:12px}.points{color:var(--green);font-weight:750;font-size:13px;white-space:nowrap}.done{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:9px 11px;font-weight:650;font-size:12px;white-space:nowrap}.done:active{transform:scale(.97)}
-    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.levelbar{height:9px;background:#edf0f4;border-radius:10px;overflow:hidden;margin:10px 0 6px}.levelbar div{height:100%;background:var(--gold);width:0;transition:width .2s}.muted{color:var(--muted);font-size:12px}.log{display:grid;gap:0}.logrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.logrow:last-child{border-bottom:0}.plus{color:var(--green);font-weight:700;white-space:nowrap}.minus{color:var(--red);font-weight:700;white-space:nowrap}
-    button{cursor:pointer;font:inherit}.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:12px;color:var(--ink)}.tools{display:flex;flex-wrap:wrap;gap:8px}.notice{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 2px 0}.footer{font-size:11px;text-align:center;color:#8792a1;margin:24px 0 8px}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}
-    @media(min-width:560px){header{padding-top:28px}.balance{font-size:48px}}
+    :root{
+      color-scheme:light;
+      --navy:#172b4d; --blue:#315b91; --mint:#dff4e9; --green:#19734b;
+      --paper:#f4f6f9; --card:#fff; --ink:#182230; --muted:#687587;
+      --line:#e4e9ef; --red:#b83d45; --gold:#e5ad3d;
+      --cat-med:#315b91; --cat-mov:#19734b; --cat-hlt:#b83d45;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+    header{background:var(--navy);color:#fff;padding:24px 18px 28px;border-radius:0 0 24px 24px}
+    .head{max-width:620px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:26px}
+    .brand h1{font-size:21px;letter-spacing:1.5px;margin:0}
+    .brand small{color:#c8d6e8}
+    .pill{font-size:12px;border:1px solid #58708f;border-radius:20px;padding:6px 10px;color:#e5edf7}
+    main{max-width:620px;margin:-12px auto 0;padding:0 14px}
+    .wallet{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 24px #10233b12}
+    .wallet-top{display:flex;justify-content:space-between;align-items:center}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted)}
+    .balance{font-size:42px;line-height:1.2;font-weight:800;color:var(--green);margin:8px 0 2px;font-variant-numeric:tabular-nums}
+    .balance span{font-size:17px;color:var(--muted)}
+    .sub{font-size:13px;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+    .stat{background:#f4f7fa;border-radius:13px;padding:12px 8px;text-align:center}
+    .stat b{display:block;font-size:16px}
+    .stat span{font-size:11px;color:var(--muted)}
+    .stat.med b{color:var(--cat-med)}
+    .stat.mov b{color:var(--cat-mov)}
+    .stat.hlt b{color:var(--cat-hlt)}
+
+    section{margin-top:22px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:0 2px 11px}
+    .section-title h2{font-size:17px;margin:0}
+    .filters{display:flex;gap:7px;overflow:auto;padding-bottom:4px}
+    .filter{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 13px;font-size:13px;color:var(--muted);white-space:nowrap}
+    .filter.active{background:var(--navy);border-color:var(--navy);color:white}
+    .activity-list{display:grid;gap:9px;margin-top:10px}
+    .activity{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;align-items:center;gap:11px}
+    .activity-icon{width:42px;height:42px;border-radius:13px;background:#eef3f8;display:grid;place-items:center;font-size:22px;flex:none}
+    .activity-info{min-width:0;flex:1}
+    .activity-info b{display:block;font-size:14px}
+    .activity-info small{color:var(--muted);font-size:12px}
+    .points{color:var(--green);font-weight:750;font-size:13px;white-space:nowrap}
+    .done{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:9px 11px;font-weight:650;font-size:12px;white-space:nowrap}
+    .done:active{transform:scale(.97)}
+
+    .calendar-section{margin-top:16px}
+    .cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .cal-title{font-size:16px;font-weight:700}
+    .cal-nav{display:flex;gap:8px}
+    .cal-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;color:var(--ink)}
+    .cal-btn:disabled{opacity:0.4;cursor:not-allowed}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .cal-day-head{font-size:11px;color:var(--muted);text-align:center;padding:6px 0;font-weight:600}
+    .cal-day{min-height:44px;border-radius:10px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-size:13px}
+    .cal-day.today{box-shadow:0 0 0 2px var(--blue)}
+    .cal-day.empty{background:transparent;border:none}
+    .cal-day.has-activity{cursor:pointer}
+    .cal-day.has-activity:active{transform:scale(.98)}
+    .cal-day-number{font-weight:600;z-index:1}
+    .cal-day-dots{display:flex;gap:2px;margin-top:4px;z-index:1}
+    .cal-dot{width:6px;height:6px;border-radius:50%}
+    .cal-day.split-2 .cal-day-number{font-size:11px}
+    .cal-day.split-3 .cal-day-number{font-size:10px}
+    .legend{display:flex;gap:12px;margin-top:10px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+    .legend-item{display:flex;align-items:center;gap:4px}
+    .legend-dot{width:10px;height:10px;border-radius:50%}
+
+    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+    .levelbar{height:9px;background:#edf0f4;border-radius:10px;overflow:hidden;margin:10px 0 6px}
+    .levelbar div{height:100%;width:0;transition:width .2s}
+    .levelbar.med div{background:var(--cat-med)}
+    .levelbar.mov div{background:var(--cat-mov)}
+    .levelbar.hlt div{background:var(--cat-hlt)}
+    .muted{color:var(--muted);font-size:12px}
+    .log{display:grid;gap:0}
+    .logrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .logrow:last-child{border-bottom:0}
+    .logrow .name{display:flex;flex-direction:column;gap:2px}
+    .logrow .meta{font-size:11px;color:var(--muted)}
+    .plus{color:var(--green);font-weight:700;white-space:nowrap}
+    .minus{color:var(--red);font-weight:700;white-space:nowrap}
+    .cat-tag{display:inline-block;font-size:9px;padding:1px 6px;border-radius:20px;color:#fff;font-weight:600;margin-right:4px}
+    .cat-tag.med{background:var(--cat-med)}
+    .cat-tag.mov{background:var(--cat-mov)}
+    .cat-tag.hlt{background:var(--cat-hlt)}
+
+    button{cursor:pointer;font:inherit}
+    .secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:12px;color:var(--ink)}
+    .tools{display:flex;flex-wrap:wrap;gap:8px}
+    .notice{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 2px 0}
+    .footer{font-size:11px;text-align:center;color:#8792a1;margin:24px 0 8px}
+    .empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+    .hidden{display:none!important}
+
+    @media(min-width:560px){
+      header{padding-top:28px}
+      .balance{font-size:48px}
+      .cal-day{min-height:52px}
+    }
   </style>
 </head>
 <body>
-<header><div class="head"><div class="brand"><div class="logo">🌱</div><div><h1>ÉLETJÁTÉK</h1><small>Meditáció · Mozgás · Egészség</small></div></div><div class="pill">1.0</div></div></header>
+<header><div class="head"><div class="brand"><div class="logo">🌱</div><div><h1>ÉLETJÁTÉK</h1><small>Meditáció · Mozgás · Egészség</small></div></div><div class="pill">2.0</div></div></header>
 <main>
   <div class="wallet">
     <div class="wallet-top"><div class="eyebrow">PONTTÁRCA</div><div class="muted" id="status">Adatok mentve ezen a telefonon</div></div>
     <div class="balance" id="balance">0 <span>XP</span></div>
     <div class="sub" id="lastActivity">Még nincs rögzített aktivitás</div>
-    <div class="stats"><div class="stat"><b id="activityCount">0</b><span>teljesített alkalom</span></div><div class="stat"><b id="levelName">Felfedező</b><span id="levelLabel">1. szint</span></div></div>
+    <div class="stats">
+      <div class="stat med"><b id="medLevel">1</b><span id="medLevelName">Felfedező</span></div>
+      <div class="stat mov"><b id="movLevel">1</b><span id="movLevelName">Felfedező</span></div>
+      <div class="stat hlt"><b id="hltLevel">1</b><span id="hltLevelName">Felfedező</span></div>
+    </div>
   </div>
 
   <section>
@@ -37,9 +133,38 @@
     <div class="activity-list" id="activities"></div>
   </section>
 
+  <section class="calendar-section">
+    <div class="section-title"><h2>Havi naptár</h2></div>
+    <div class="panel">
+      <div class="cal-header">
+        <div class="cal-nav"><button class="cal-btn" id="prevMonth" aria-label="Előző hónap">‹</button></div>
+        <div class="cal-title" id="calMonthYear">2025. november</div>
+        <div class="cal-nav"><button class="cal-btn" id="nextMonth" aria-label="Következő hónap">›</button></div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
   <section>
-    <div class="section-title"><h2>Fejlődés</h2><span class="muted" id="nextLevel">Következő szint: 80 XP</span></div>
-    <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px"><b id="levelProgressTitle">1. szint – Felfedező</b><span class="muted" id="levelProgressText">0 / 80 XP</span></div><div class="levelbar"><div id="levelBar"></div></div><div class="muted">A szinted a megszerzett összesített XP alapján fejlődik. A tárca eróziója nem csökkenti a szintedet.</div></div>
+    <div class="section-title"><h2>Kategória szintek</h2></div>
+    <div class="panel">
+      <div class="stat-row" style="margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span class="cat-tag med">Meditáció</span><b id="medProgressTitle">1. szint – Felfedező</b></div>
+        <div class="levelbar med"><div id="medLevelBar"></div></div>
+        <div class="muted" id="medProgressText">0 / 80 XP</div>
+      </div>
+      <div class="stat-row" style="margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span class="cat-tag mov">Mozgás</span><b id="movProgressTitle">1. szint – Felfedező</b></div>
+        <div class="levelbar mov"><div id="movLevelBar"></div></div>
+        <div class="muted" id="movProgressText">0 / 80 XP</div>
+      </div>
+      <div class="stat-row">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span class="cat-tag hlt">Egészség</span><b id="hltProgressTitle">1. szint – Felfedező</b></div>
+        <div class="levelbar hlt"><div id="hltLevelBar"></div></div>
+        <div class="muted" id="hltProgressText">0 / 80 XP</div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -55,9 +180,11 @@
 </main>
 <script>
 (() => {
-  const KEY='eletjatek-v1';
-  const WEEK=7*24*60*60*1000;
-  const activities=[
+  const KEY = 'eletjatek-v2';
+  const DAY = 24*60*60*1000;
+  const EROSION_PER_DAY = 0.02;
+
+  const activities = [
     {name:'Mindfulness meditáció',category:'Meditáció',points:20,icon:'🧘'},
     {name:'Silva-agykontroll',category:'Meditáció',points:20,icon:'🧠'},
     {name:'Qigong',category:'Meditáció',points:20,icon:'☯️'},
@@ -67,56 +194,312 @@
     {name:'Lefekvésre',category:'Egészség',points:20,icon:'🌙'},
     {name:'Regenerálódás / nyújtás',category:'Egészség',points:15,icon:'🌿'}
   ];
-  const levels=[{min:0,name:'Felfedező'},{min:80,name:'Tanuló'},{min:180,name:'Gyakorló'},{min:300,name:'Haladó'},{min:500,name:'Mester'}];
-  const $=id=>document.getElementById(id);
-  const fresh=()=>({balance:0,totalEarned:0,lastActivityAt:null,erosionWeeksApplied:0,log:[]});
+
+  const categoryColors = {
+    Meditáció: '#315b91',
+    Mozgás: '#19734b',
+    Egészség: '#b83d45'
+  };
+
+  const categoryLevels = [
+    {min:0,name:'Felfedező'},{min:80,name:'Tanuló'},{min:180,name:'Gyakorló'},{min:300,name:'Haladó'},{min:500,name:'Mester'}
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  const fresh = () => ({
+    balance: 0,
+    totalEarned: 0,
+    lastActivityAt: null,
+    erosionDaysApplied: 0,
+    categoryTotals: { Meditáció: 0, Mozgás: 0, Egészség: 0 },
+    log: []
+  });
+
   let state;
-  try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{state=fresh()}
-  function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-  function fmtDate(ts){return new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(ts))}
-  function applyErosion(){
-    if(!state.lastActivityAt)return;
-    const elapsed=Math.max(0,Date.now()-state.lastActivityAt);
-    const fullWeeks=Math.floor(elapsed/WEEK);
-    const due=fullWeeks-(state.erosionWeeksApplied||0);
-    if(due<=0)return;
-    const before=state.balance;
-    state.balance=Math.max(0,state.balance*Math.pow(.98,due));
-    state.erosionWeeksApplied=fullWeeks;
-    const lost=before-state.balance;
-    state.log.unshift({name:`Inaktivitás – ${due} hét, 2% / hét`,points:-lost,at:Date.now(),type:'erosion'});
+  try { state = JSON.parse(localStorage.getItem(KEY)) || fresh(); }
+  catch { state = fresh(); }
+
+  if (state.erosionWeeksApplied !== undefined && state.erosionDaysApplied === undefined) {
+    state.erosionDaysApplied = 0;
+    state.categoryTotals = { Meditáció: 0, Mozgás: 0, Egészség: 0 };
+    state.log.forEach(entry => {
+      if (entry.type === 'activity') {
+        const act = activities.find(a => a.name === entry.name);
+        if (act) state.categoryTotals[act.category] = (state.categoryTotals[act.category] || 0) + entry.points;
+      }
+    });
+  }
+
+  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  function fmtDate(ts) {
+    return new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(ts));
+  }
+  function fmtMonthYear(date) {
+    return new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long'}).format(date);
+  }
+
+  function startOfDay(ts) {
+    const d = new Date(ts);
+    d.setHours(0,0,0,0);
+    return d.getTime();
+  }
+
+  function applyErosion() {
+    if (!state.lastActivityAt) return;
+    const now = Date.now();
+    const lastDay = startOfDay(state.lastActivityAt);
+    const today = startOfDay(now);
+    const elapsedDays = Math.floor((today - lastDay) / DAY);
+    const due = elapsedDays - (state.erosionDaysApplied || 0);
+    if (due <= 0) return;
+    const before = state.balance;
+    state.balance = Math.max(0, state.balance * Math.pow(1 - EROSION_PER_DAY, due));
+    state.erosionDaysApplied = elapsedDays;
+    const lost = before - state.balance;
+    state.log.unshift({name:'Inaktivitás – ' + due + ' nap, ' + (EROSION_PER_DAY*100).toFixed(0) + '% / nap', points:-lost, at:now, type:'erosion'});
     save();
   }
-  function addActivity(a){
+
+  function getLevelInfo(totalXP) {
+    let current = categoryLevels[0], next = null;
+    for (let i = 0; i < categoryLevels.length; i++) {
+      if (totalXP >= categoryLevels[i].min) current = categoryLevels[i];
+      else { next = categoryLevels[i]; break; }
+    }
+    return { current, next, index: categoryLevels.indexOf(current) };
+  }
+
+  function addActivity(a) {
     applyErosion();
-    state.balance+=a.points;
-    state.totalEarned+=a.points;
-    state.lastActivityAt=Date.now();
-    state.erosionWeeksApplied=0;
-    state.log.unshift({name:a.name,points:a.points,at:Date.now(),type:'activity'});
-    save();render();
+    state.balance += a.points;
+    state.totalEarned += a.points;
+    state.categoryTotals[a.category] = (state.categoryTotals[a.category] || 0) + a.points;
+    state.lastActivityAt = Date.now();
+    state.erosionDaysApplied = 0;
+    state.log.unshift({name:a.name, category:a.category, points:a.points, at:Date.now(), type:'activity'});
+    save();
+    render();
   }
-  function currentLevel(){let current=levels[0],next=null;for(let i=0;i<levels.length;i++){if(state.totalEarned>=levels[i].min)current=levels[i];else{next=levels[i];break}}return {current,next}}
-  function render(){
-    $('balance').innerHTML=`${state.balance.toFixed(1)} <span>XP</span>`;
-    $('activityCount').textContent=state.log.filter(x=>x.type==='activity').length;
-    $('lastActivity').textContent=state.lastActivityAt?`Utolsó aktivitás: ${fmtDate(state.lastActivityAt)}`:'Még nincs rögzített aktivitás';
-    const {current,next}=currentLevel();$('levelName').textContent=current.name;$('levelLabel').textContent=`${levels.indexOf(current)+1}. szint`;
-    $('levelProgressTitle').textContent=`${levels.indexOf(current)+1}. szint – ${current.name}`;
-    if(next){const progress=state.totalEarned-current.min,span=next.min-current.min;$('levelProgressText').textContent=`${state.totalEarned} / ${next.min} XP`;$('levelBar').style.width=`${Math.min(100,progress/span*100)}%`;$('nextLevel').textContent=`Következő: ${next.min} XP`}else{$('levelProgressText').textContent=`${state.totalEarned} XP`;$('levelBar').style.width='100%';$('nextLevel').textContent='Legmagasabb szint'}
-    $('logCount').textContent=`${state.log.length} bejegyzés`;
-    $('log').innerHTML=state.log.length?state.log.slice(0,60).map(x=>`<div class="logrow"><div><div>${escapeHtml(x.name)}</div><div class="muted">${fmtDate(x.at)}</div></div><div class="${x.points<0?'minus':'plus'}">${x.points>0?'+':''}${x.points.toFixed(1)} XP</div></div>`).join(''):'<div class="empty">Még nincs bejegyzés. Kezdd el az első tevékenységgel!</div>';
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
   }
-  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  let filter='Mind';
-  function renderActivities(){const list=activities.filter(a=>filter==='Mind'||a.category===filter);$('activities').innerHTML=list.map((a,i)=>`<div class="activity"><div class="activity-icon">${a.icon}</div><div class="activity-info"><b>${a.name}</b><small>${a.category}</small></div><div class="points">+${a.points} XP</div><button class="done" data-name="${encodeURIComponent(a.name)}">Kész</button></div>`).join('');$('activities').querySelectorAll('button[data-name]').forEach(btn=>btn.addEventListener('click',()=>{const a=activities.find(x=>x.name===decodeURIComponent(btn.dataset.name));if(a)addActivity(a)}))}
-  $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderActivities()});
-  $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='eletjatek-mentes.json';a.click();URL.revokeObjectURL(url)});
-  $('importBtn').addEventListener('click',()=>$('importFile').click());
-  $('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(typeof data.balance!=='number'||!Array.isArray(data.log))throw new Error('Hibás mentés');state={...fresh(),...data};save();applyErosion();render();alert('A mentés visszaállítása sikerült.')}catch(err){alert('A fájl nem olvasható vagy nem Életjáték-mentés.')}e.target.value=''});
-  $('resetBtn').addEventListener('click',()=>{if(confirm('Biztosan törlöd az összes Életjáték-adatot? Előtte érdemes mentést készíteni.')){state=fresh();save();render()}});
-  applyErosion();render();renderActivities();
-  if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+
+  let calDate = new Date();
+  calDate.setDate(1);
+
+  function getMinCalDate() {
+    const d = new Date();
+    d.setMonth(d.getMonth() - 3);
+    d.setDate(1);
+    return d;
+  }
+
+  function buildCalendar() {
+    const year = calDate.getFullYear();
+    const month = calDate.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = startOfDay(Date.now());
+
+    const dayCats = {};
+    state.log.filter(e => e.type === 'activity').forEach(e => {
+      const d = new Date(e.at);
+      const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      if (!dayCats[key]) dayCats[key] = new Set();
+      dayCats[key].add(e.category);
+    });
+
+    $('calMonthYear').textContent = fmtMonthYear(calDate);
+    const minDate = getMinCalDate();
+    $('prevMonth').disabled = calDate <= minDate;
+    const now = new Date();
+    $('nextMonth').disabled = (calDate.getFullYear() > now.getFullYear()) || (calDate.getFullYear() === now.getFullYear() && calDate.getMonth() >= now.getMonth());
+
+    let html = '';
+    const dayNames = ['V','H','K','Sze','Cs','P','Szo'];
+    dayNames.forEach(n => html += '<div class="cal-day-head">' + n + '</div>');
+
+    const startOffset = (firstDay + 6) % 7;
+    for (let i = 0; i < startOffset; i++) html += '<div class="cal-day empty"></div>';
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const ts = new Date(year, month, day).getTime();
+      const key = year + '-' + String(month+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+      const cats = dayCats[key] || new Set();
+      const catArray = Array.from(cats);
+      const isToday = ts === today;
+      const isFuture = ts > today;
+      const hasActivity = catArray.length > 0;
+      let classes = 'cal-day';
+      if (isToday) classes += ' today';
+      if (hasActivity) classes += ' has-activity';
+      if (catArray.length === 2) classes += ' split-2';
+      if (catArray.length === 3) classes += ' split-3';
+
+      let dotHtml = '';
+      if (catArray.length === 1) {
+        dotHtml = '<div class="cal-dot" style="background:' + categoryColors[catArray[0]] + '"></div>';
+      } else if (catArray.length === 2) {
+        dotHtml = catArray.map(c => '<div class="cal-dot" style="background:' + categoryColors[c] + '"></div>').join('');
+      } else if (catArray.length === 3) {
+        dotHtml = catArray.map(c => '<div class="cal-dot" style="background:' + categoryColors[c] + '"></div>').join('');
+      }
+
+      html += '<div class="' + classes + '" data-date="' + key + '"' + (isFuture ? ' style="opacity:0.5"' : '') + '>';
+      html += '<div class="cal-day-number">' + day + '</div>';
+      if (dotHtml) html += '<div class="cal-day-dots">' + dotHtml + '</div>';
+      html += '</div>';
+    }
+
+    $('calGrid').innerHTML = html;
+
+    document.querySelectorAll('.cal-day.has-activity:not(.empty)').forEach(el => {
+      el.addEventListener('click', () => {
+        const dateKey = el.dataset.date;
+        showDayDetail(dateKey, dayCats[dateKey]);
+      });
+    });
+  }
+
+  function showDayDetail(dateKey, cats) {
+    const entries = state.log.filter(e => {
+      if (e.type !== 'activity') return false;
+      const d = new Date(e.at);
+      const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      return key === dateKey;
+    });
+    if (entries.length === 0) return;
+    const catLabels = Array.from(cats).map(c => '<span class="cat-tag ' + (c==='Meditáció'?'med':c==='Mozgás'?'mov':'hlt') + '">' + c + '</span>').join(' ');
+    const list = entries.map(e => '<div style="margin:4px 0"><span class="cat-tag ' + (e.category==='Meditáció'?'med':e.category==='Mozgás'?'mov':'hlt') + '">' + e.category + '</span>' + escapeHtml(e.name) + ' <b>+' + e.points + ' XP</b></div>').join('');
+    alert(dateKey.split('-').reverse().join('. ') + '\n' + catLabels + '\n\n' + list);
+  }
+
+  $('prevMonth').addEventListener('click', () => {
+    calDate.setMonth(calDate.getMonth() - 1);
+    buildCalendar();
+  });
+  $('nextMonth').addEventListener('click', () => {
+    calDate.setMonth(calDate.getMonth() + 1);
+    buildCalendar();
+  });
+
+  function renderLegend() {
+    const cats = ['Meditáció','Mozgás','Egészség'];
+    $('legend').innerHTML = cats.map(c => '<div class="legend-item"><div class="legend-dot" style="background:' + categoryColors[c] + '"></div>' + c + '</div>').join('');
+  }
+
+  let filter = 'Mind';
+  function renderActivities() {
+    const list = activities.filter(a => filter === 'Mind' || a.category === filter);
+    $('activities').innerHTML = list.map(a => '
+      <div class="activity">
+        <div class="activity-icon">' + a.icon + '</div>
+        <div class="activity-info"><b>' + a.name + '</b><small>' + a.category + '</small></div>
+        <div class="points">+' + a.points + ' XP</div>
+        <button class="done" data-name="' + encodeURIComponent(a.name) + '">Kész</button>
+      </div>
+    ').join('');
+    $('activities').querySelectorAll('button[data-name]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const a = activities.find(x => x.name === decodeURIComponent(btn.dataset.name));
+        if (a) addActivity(a);
+      });
+    });
+  }
+  $('filters').addEventListener('click', e => {
+    const b = e.target.closest('button[data-filter]');
+    if (!b) return;
+    filter = b.dataset.filter;
+    document.querySelectorAll('.filter').forEach(x => x.classList.toggle('active', x === b));
+    renderActivities();
+  });
+
+  function render() {
+    applyErosion();
+
+    $('balance').innerHTML = state.balance.toFixed(1) + ' <span>XP</span>';
+    $('lastActivity').textContent = state.lastActivityAt ? 'Utolsó aktivitás: ' + fmtDate(state.lastActivityAt) : 'Még nincs rögzített aktivitás';
+
+    ['Meditáció','Mozgás','Egészség'].forEach(cat => {
+      const short = cat === 'Meditáció' ? 'med' : cat === 'Mozgás' ? 'mov' : 'hlt';
+      const total = state.categoryTotals[cat] || 0;
+      const { current, next, index } = getLevelInfo(total);
+      $('' + short + 'Level').textContent = index + 1;
+      $('' + short + 'LevelName').textContent = current.name;
+      $('' + short + 'ProgressTitle').textContent = (index + 1) + '. szint – ' + current.name;
+      if (next) {
+        const progress = total - current.min;
+        const span = next.min - current.min;
+        $('' + short + 'ProgressText').textContent = total + ' / ' + next.min + ' XP';
+        $('' + short + 'LevelBar').style.width = Math.min(100, progress / span * 100) + '%';
+      } else {
+        $('' + short + 'ProgressText').textContent = total + ' XP';
+        $('' + short + 'LevelBar').style.width = '100%';
+      }
+    });
+
+    $('logCount').textContent = state.log.length + ' bejegyzés';
+    $('log').innerHTML = state.log.length
+      ? state.log.slice(0, 60).map(x => '
+        <div class="logrow">
+          <div class="name">
+            <div>' + (x.type === 'activity' ? '<span class="cat-tag ' + (x.category==='Meditáció'?'med':x.category==='Mozgás'?'mov':'hlt') + '">' + x.category + '</span>' + escapeHtml(x.name) : escapeHtml(x.name)) + '</div>
+            <div class="meta">' + fmtDate(x.at) + '</div>
+          </div>
+          <div class="' + (x.points < 0 ? 'minus' : 'plus') + '">' + (x.points > 0 ? '+' : '') + x.points.toFixed(1) + ' XP</div>
+        </div>
+      ').join('')
+      : '<div class="empty">Még nincs bejegyzés. Kezdd el az első tevékenységgel!</div>';
+
+    buildCalendar();
+    renderLegend();
+  }
+
+  $('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'eletjatek-mentes.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  $('importBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (typeof data.balance !== 'number' || !Array.isArray(data.log)) throw new Error('Hibás mentés');
+      state = {...fresh(), ...data};
+      if (!state.categoryTotals) state.categoryTotals = { Meditáció: 0, Mozgás: 0, Egészség: 0 };
+      if (!state.erosionDaysApplied) state.erosionDaysApplied = 0;
+      save();
+      applyErosion();
+      render();
+      alert('A mentés visszaállítása sikerült.');
+    } catch (err) {
+      alert('A fájl nem olvasható vagy nem Életjáték-mentés.');
+    }
+    e.target.value = '';
+  });
+  $('resetBtn').addEventListener('click', () => {
+    if (confirm('Biztosan törlöd az összes Életjáték-adatot? Előtte érdemes mentést készíteni.')) {
+      state = fresh();
+      save();
+      render();
+    }
+  });
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  render();
+  renderActivities();
 })();
 </script>
 </body>
