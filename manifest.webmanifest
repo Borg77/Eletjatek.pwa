@@ -2,6 +2,7 @@
   "name": "Életjáték",
   "short_name": "Életjáték",
   "description": "Meditáció, mozgás és egészség motivációs alkalmazás",
+  "version": "2.0.0",
   "lang": "hu",
   "start_url": "./",
   "scope": "./",
