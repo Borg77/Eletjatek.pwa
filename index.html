@@ -67,7 +67,10 @@
     {name:'Sport / edzés',category:'Mozgás',points:30,icon:'💪'},
     {name:'Túra',category:'Mozgás',points:60,icon:'🥾'},
     {name:'Lefekvésre',category:'Egészség',points:20,icon:'🌙'},
-    {name:'Regenerálódás / nyújtás',category:'Egészség',points:15,icon:'🌿'}
+    {name:'Regenerálódás / nyújtás',category:'Egészség',points:15,icon:'🌿'},
+    {name:'Súlykontroll – Fogyás',category:'Egészség',points:50,icon:'⚖️'},
+    {name:'Súlykontroll – Tartás',category:'Egészség',points:20,icon:'⚖️'},
+    {name:'Súlykontroll – Hízás',category:'Egészség',points:-100,icon:'⚖️'}
   ];
   const levels=[{min:0,name:'Felfedező'},{min:80,name:'Tanuló'},{min:180,name:'Gyakorló'},{min:300,name:'Haladó'},{min:500,name:'Mester'}];
   const $=id=>document.getElementById(id);
@@ -83,16 +86,16 @@
     const due=fullDays-(state.erosionDaysApplied||0);
     if(due<=0)return;
     const before=state.balance;
-    state.balance=Math.max(0,state.balance*Math.pow(.98,due));
+    state.balance=Math.max(0,state.balance*Math.pow(.90,due));
     state.erosionDaysApplied=fullDays;
     const lost=before-state.balance;
-    state.log.unshift({name:`Inaktivitás – ${due} nap, 2% / nap`,points:-lost,at:Date.now(),type:'erosion'});
+    state.log.unshift({name:`Inaktivitás – ${due} nap, 10% / nap`,points:-lost,at:Date.now(),type:'erosion'});
     save();
   }
   function addActivity(a){
     applyErosion();
-    state.balance+=a.points;
-    state.totalEarned+=a.points;
+    state.balance=Math.max(0,state.balance+a.points);
+    if(a.points>0)state.totalEarned+=a.points;
     state.lastActivityAt=Date.now();
     state.erosionDaysApplied=0;
     state.log.unshift({name:a.name,points:a.points,at:Date.now(),type:'activity'});
@@ -111,7 +114,7 @@
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   let filter='Mind';
-  function renderActivities(){const list=activities.filter(a=>filter==='Mind'||a.category===filter);$('activities').innerHTML=list.map((a,i)=>`<div class="activity"><div class="activity-icon">${a.icon}</div><div class="activity-info"><b>${a.name}</b><small>${a.category}</small></div><div class="points">+${a.points} XP</div><button class="done" data-name="${encodeURIComponent(a.name)}">Kész</button></div>`).join('');$('activities').querySelectorAll('button[data-name]').forEach(btn=>btn.addEventListener('click',()=>{const a=activities.find(x=>x.name===decodeURIComponent(btn.dataset.name));if(a)addActivity(a)}))}
+  function renderActivities(){const list=activities.filter(a=>filter==='Mind'||a.category===filter);$('activities').innerHTML=list.map((a,i)=>`<div class="activity"><div class="activity-icon">${a.icon}</div><div class="activity-info"><b>${a.name}</b><small>${a.category}</small></div><div class="points" style="${a.points<0?'color:var(--red)':''}">${a.points>0?'+':''}${a.points} XP</div><button class="done" data-name="${encodeURIComponent(a.name)}">Kész</button></div>`).join('');$('activities').querySelectorAll('button[data-name]').forEach(btn=>btn.addEventListener('click',()=>{const a=activities.find(x=>x.name===decodeURIComponent(btn.dataset.name));if(a)addActivity(a)}))}
   $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderActivities()});
   $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='eletjatek-mentes.json';a.click();URL.revokeObjectURL(url)});
   $('importBtn').addEventListener('click',()=>$('importFile').click());
@@ -120,7 +123,7 @@
   let calendarDate=new Date(),selectedDay=null; const catClass={'Meditáció':'meditation','Mozgás':'movement','Egészség':'health'};
   function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
   function renderCalendar(){const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();$('calMonthLabel').textContent=first.toLocaleDateString('hu-HU',{year:'numeric',month:'long'});const grid=$('calendar');grid.innerHTML='';['H','K','Sze','Cs','P','Szo','V'].forEach(w=>grid.insertAdjacentHTML('beforeend',`<div class="cal-cell weekday">${w}</div>`));let offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++)grid.insertAdjacentHTML('beforeend','<div class="cal-cell blank"></div>');for(let n=1;n<=days;n++){const d=new Date(y,m,n),key=dateKey(d),entries=state.log.filter(x=>x.type==='activity'&&dateKey(new Date(x.at))===key),cats=[...new Set(entries.map(x=>catClass[activities.find(a=>a.name===x.name)?.category||'']))];let bg='#f2f4f7';if(cats.length===1)bg={'meditation':'#e7e1fb','movement':'#fbe8d5','health':'#d9f3e5'}[cats[0]];else if(cats.length===2)bg='linear-gradient(135deg,#e7e1fb 0 50%,#fbe8d5 50% 100%)';else if(cats.length>=3)bg='linear-gradient(135deg,#e7e1fb 0 33%,#fbe8d5 33% 66%,#d9f3e5 66% 100%)';const cell=document.createElement('button');cell.className='cal-cell'+(selectedDay===key?' selected':'')+(key===dateKey(new Date())?' today':'');cell.style.background=bg;cell.textContent=n;if(cats.length){const dots=document.createElement('span');dots.className='dots';cats.forEach(c=>{const dot=document.createElement('i');dot.className=c;dots.appendChild(dot)});cell.appendChild(dots)}cell.addEventListener('click',()=>{selectedDay=key;renderCalendar();showDay(key)});grid.appendChild(cell);}if(selectedDay)showDay(selectedDay);}
-  function showDay(key){const entries=state.log.filter(x=>x.type==='activity'&&dateKey(new Date(x.at))===key);$('dayDetails').innerHTML=entries.length?`<b>${new Date(key+'T12:00:00').toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'})}</b><br>`+entries.map(x=>`${escapeHtml(x.name)} <span class="plus">+${x.points} XP</span>`).join('<br>'):'<b>'+new Date(key+'T12:00:00').toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'})+'</b><br>Nem történt rögzített aktivitás.'}
+  function showDay(key){const entries=state.log.filter(x=>x.type==='activity'&&dateKey(new Date(x.at))===key);$('dayDetails').innerHTML=entries.length?`<b>${new Date(key+'T12:00:00').toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'})}</b><br>`+entries.map(x=>`${escapeHtml(x.name)} <span class="${x.points<0?'minus':'plus'}">${x.points>0?'+':''}${x.points} XP</span>`).join('<br>'):'<b>'+new Date(key+'T12:00:00').toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'})+'</b><br>Nem történt rögzített aktivitás.'}
   $('prevMonth').addEventListener('click',()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()});$('nextMonth').addEventListener('click',()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()});
   applyErosion();render();renderActivities();renderCalendar();
   if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
